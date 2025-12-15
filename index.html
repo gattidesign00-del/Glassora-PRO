@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Glassora Pro | نظارات ذكية بالذكاء الاصطناعي</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="shortcut icon" type="image/png" href="favicon.png">
+
+    <!-- Google Fonts: Cairo (Modern Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#F97316',
+                            600: '#EA580C',
+                            900: '#7c2d12',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism Panel Effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* FAQ Accordion Styling */
+        details>summary {
+            list-style: none;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary~* {
+            animation: sweep .3s ease-in-out;
+        }
+
+        @keyframes sweep {
+            0% {
+                opacity: 0;
+                transform: translateY(-10px)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* Button Glow Effect */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+            transform: scale(0);
+            opacity: 0;
+            transition: transform 0.6s, opacity 0.6s;
+        }
+
+        .btn-glow:hover::after {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Carousel Styles */
+        .carousel-slide {
+            transition: opacity 0.7s ease-in-out;
+        }
+
+        .carousel-slide:not(.active) {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-indicator.active {
+            width: 1.5rem;
+            background-color: #F97316;
+        }
+
+        /* CRO: Sticky Mobile Bar */
+        .sticky-mobile-bar {
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .sticky-mobile-bar.visible {
+            transform: translateY(0);
+        }
+
+        /* CRO: Scarcity Alert Pulse Animation */
+        @keyframes pulse-red {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .scarcity-alert {
+            animation: pulse-red 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-[#020202] text-white antialiased selection:bg-brand-500/30 selection:text-brand-500">
+
+    <!-- NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-black/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.scrollTo(0,0)">
+                <img src="logo.png" alt="شعار Glassora Pro"
+                    class="h-10 w-auto object-contain hover:opacity-80 transition-opacity">
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="#features"
+                    class="text-[11px] font-medium uppercase tracking-[0.15em] text-neutral-500 hover:text-white transition-colors">المميزات</a>
+                <a href="#reviews"
+                    class="text-[11px] font-medium uppercase tracking-[0.15em] text-neutral-500 hover:text-white transition-colors">التقييمات</a>
+                <a href="#faq"
+                    class="text-[11px] font-medium uppercase tracking-[0.15em] text-neutral-500 hover:text-white transition-colors">الأسئلة</a>
+            </nav>
+
+            <!-- CTA & Mobile Menu Button -->
+            <div class="flex items-center gap-4">
+                <a href="#order"
+                    class="hidden md:inline-flex items-center justify-center px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.15em] text-black bg-white rounded-full hover:bg-brand-500 transition-colors duration-300">
+                    اطلب الآن
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-white p-2 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu"
+            class="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl transform translate-x-full transition-transform duration-300 md:hidden flex flex-col items-center justify-center gap-8">
+            <button id="closeMenuBtn" class="absolute top-6 left-6 text-white/50 hover:text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+
+            <a href="#features"
+                class="mobile-link text-2xl font-light text-white hover:text-brand-500 transition-colors">المميزات</a>
+            <a href="#reviews"
+                class="mobile-link text-2xl font-light text-white hover:text-brand-500 transition-colors">التقييمات</a>
+            <a href="#faq"
+                class="mobile-link text-2xl font-light text-white hover:text-brand-500 transition-colors">الأسئلة</a>
+            <a href="#order"
+                class="mobile-link px-8 py-3 text-sm font-bold uppercase tracking-widest text-black bg-white rounded-full hover:bg-brand-500 transition-colors">اطلب
+                الآن</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative w-full min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="hero-bg-new.png" alt="خلفية Glassora Pro" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-[#020202]"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center gap-8 reveal">
+            <!-- Release Badge -->
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-500/30 bg-brand-500/5 backdrop-blur-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+                <span class="text-[10px] font-bold tracking-[0.15em] uppercase text-brand-500">إصدار 2025 الجديد</span>
+            </div>
+
+            <!-- Headline -->
+            <h1
+                class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/40">
+                العالم، الآن<br>بلغتك
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-lg md:text-xl text-neutral-400 max-w-2xl leading-relaxed font-light">
+                اكسر كل حواجز اللغة مع أول نظارة فاخرة مدمجة <strong class="text-white">بالترجمة الذكية</strong>.
+                مصممة للتنفيذيين العالميين.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-5 w-full sm:w-auto mt-6">
+                <a href="#order"
+                    class="btn-glow inline-flex items-center justify-center px-10 py-4 text-xs font-bold uppercase tracking-[0.15em] text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-[0_10px_40px_-10px_rgba(249,115,22,0.3)] hover:scale-[1.02] transition-transform">
+                    احجز نسختك
+                </a>
+                <a href="#features"
+                    class="inline-flex items-center justify-center px-10 py-4 text-xs font-bold uppercase tracking-[0.15em] text-white border border-white/10 bg-white/5 backdrop-blur-sm rounded-xl hover:bg-white/10 transition-colors">
+                    استكشف المميزات
+                </a>
+            </div>
+
+            <!-- Social Proof -->
+            <p class="text-[10px] text-neutral-600 uppercase tracking-widest mt-8">
+                شحن إلى الكويت • الإمارات • السعودية
+            </p>
+        </div>
+    </section>
+
+    <!-- PROBLEM SECTION -->
+    <section class="py-24 bg-black border-b border-white/5">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <span class="text-brand-500 text-[10px] font-bold tracking-[0.2em] uppercase mb-6 block">الحاجز الخفي</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-8 leading-tight">
+                اللغة لا يجب أن تكون<br>حد طموحك
+            </h2>
+            <p class="text-lg text-neutral-400 leading-relaxed max-w-2xl mx-auto">
+                في عالم شديد الترابط، عبارة واحدة مُساء فهمها قد تكلف الملايين.
+                المترجمون التقليديون بطيئون وغير عمليين ويكسرون تدفق التواصل.
+                أنت بحاجة إلى ذكاء يتحرك بسرعتك.
+            </p>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="py-20 md:py-32 bg-[#020202]">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-20 reveal">
+                <div>
+                    <span class="text-brand-500 text-[10px] font-bold tracking-[0.2em] uppercase mb-4 block">القدرات
+                        الأساسية</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight">ذكاء<br>بلا حدود</h2>
+                </div>
+                <p class="text-neutral-500 max-w-sm text-sm leading-relaxed">
+                    معرّف الجهاز: 2025-AI-GEN2 <br>
+                    الحالة: <span class="text-green-500">متوفر (د.ك)</span>
+                </p>
+            </div>
+
+            <!-- Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div
+                    class="group glass-panel p-10 rounded-[2rem] hover:border-brand-500/30 transition-all duration-500 reveal">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:bg-brand-500/20 group-hover:text-brand-500 transition-colors text-white">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl text-white mb-4 font-bold">ترجمة بصرية</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        لا تسمع الترجمة فقط؛ شاهدها. تظهر الترجمات فوراً، مع الحفاظ على التواصل البصري السلس أثناء
+                        المفاوضات.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="group glass-panel p-10 rounded-[2rem] hover:border-brand-500/30 transition-all duration-500 reveal">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:bg-brand-500/20 group-hover:text-brand-500 transition-colors text-white">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl text-white mb-4 font-bold">مساعد ذكي</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        "كم يساوي 150 دينار كويتي بالدولار؟" اطرح أسئلة معقدة بصمت. مساعدك الذكي يهمس بالإجابة عبر الصوت
+                        المفتوح.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="group glass-panel p-10 rounded-[2rem] hover:border-brand-500/30 transition-all duration-500 reveal">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:bg-brand-500/20 group-hover:text-brand-500 transition-colors text-white">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl text-white mb-4 font-bold">تصوير مباشر</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">
+                        التقط المستندات، المعالم، أو اللحظات كما تراها بدقة عالية. بدون استخدام اليدين تماماً.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="py-20 md:py-32 bg-black relative overflow-hidden">
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-900/5 blur-[100px] rounded-full pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">الطلاقة في ثلاث خطوات</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+                <div
+                    class="hidden md:block absolute top-12 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-500/30 to-transparent">
+                </div>
+
+                <!-- Step 1 -->
+                <div class="relative flex flex-col items-center text-center reveal">
+                    <div
+                        class="w-24 h-24 rounded-full bg-[#050505] border border-white/10 flex items-center justify-center mb-8 relative z-10 shadow-[0_0_30px_rgba(0,0,0,1)]">
+                        <span class="text-3xl font-bold text-white">01</span>
+                    </div>
+                    <h3 class="text-xl text-white mb-3 font-bold">المزامنة</h3>
+                    <p class="text-sm text-neutral-500 max-w-xs">اتصل بهاتفك الذكي عبر البلوتوث 5.3 في ثوانٍ. تطبيق
+                        Glassora Pro يعمل بصمت في الخلفية.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative flex flex-col items-center text-center reveal" style="transition-delay: 100ms;">
+                    <div
+                        class="w-24 h-24 rounded-full bg-[#050505] border border-white/10 flex items-center justify-center mb-8 relative z-10 shadow-[0_0_30px_rgba(0,0,0,1)]">
+                        <span class="text-3xl font-bold text-white">02</span>
+                    </div>
+                    <h3 class="text-xl text-white mb-3 font-bold">الارتداء</h3>
+                    <p class="text-sm text-neutral-500 max-w-xs">ارتدِ الإطار خفيف الوزن. تتفعل الشاشة فقط عندما تتحدث
+                        أو تنظر إلى نص.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative flex flex-col items-center text-center reveal" style="transition-delay: 200ms;">
+                    <div
+                        class="w-24 h-24 rounded-full bg-[#050505] border border-brand-500/30 flex items-center justify-center mb-8 relative z-10 shadow-[0_0_30px_rgba(249,115,22,0.2)]">
+                        <span class="text-3xl font-bold text-brand-500">03</span>
+                    </div>
+                    <h3 class="text-xl text-white mb-3 font-bold">التفاعل</h3>
+                    <p class="text-sm text-neutral-500 max-w-xs">تحدث بطبيعية. تُترجم كلماتك فوراً، وترى/تسمع العالم
+                        بلغتك الأم.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH SPECS SECTION -->
+    <section id="tech" class="py-24 bg-black border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+
+            <!-- Specs Text -->
+            <div class="order-2 lg:order-1 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">مواصفات لا تقبل التنازل</h2>
+
+                <div class="space-y-8">
+                    <!-- Spec 1 -->
+                    <div class="flex items-start gap-6 border-b border-white/5 pb-8">
+                        <span class="text-4xl font-light text-white/20">01</span>
+                        <div>
+                            <h4 class="text-white font-bold mb-1">144 لغة</h4>
+                            <p class="text-sm text-neutral-500">ترجمة فورية عبر الإنترنت. 17 وضع بدون إنترنت بما في ذلك
+                                العربية والإنجليزية والفرنسية.</p>
+                        </div>
+                    </div>
+                    <!-- Spec 2 -->
+                    <div class="flex items-start gap-6 border-b border-white/5 pb-8">
+                        <span class="text-4xl font-light text-white/20">02</span>
+                        <div>
+                            <h4 class="text-white font-bold mb-1">خفيف الوزن للغاية</h4>
+                            <p class="text-sm text-neutral-500">بوزن ~45 جرام فقط. مصمم للراحة طوال اليوم في قاعة
+                                الاجتماعات أو الدرجة الأولى.</p>
+                        </div>
+                    </div>
+                    <!-- Spec 3 -->
+                    <div class="flex items-start gap-6">
+                        <span class="text-4xl font-light text-white/20">03</span>
+                        <div>
+                            <h4 class="text-white font-bold mb-1">خصوصية صوتية</h4>
+                            <p class="text-sm text-neutral-500">تقنية الصوت الموجه تحافظ على خصوصية مكالماتك وإجابات
+                                الذكاء الاصطناعي.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Representation -->
+            <div class="order-1 lg:order-2 relative reveal">
+                <div
+                    class="aspect-[4/3] rounded-3xl overflow-hidden bg-neutral-900 border border-white/10 relative group">
+                    <div
+                        class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neutral-800 via-black to-black opacity-50">
+                    </div>
+                    <img src="hero-bg.png"
+                        class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700 transform group-hover:scale-105"
+                        alt="تقنية نظارات Glassora Pro">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section id="reviews" class="py-24 bg-[#020202]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-500 text-[10px] font-bold tracking-[0.2em] uppercase mb-4 block">موثوق من
+                    النخبة</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">تجربة دول الخليج</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="glass-panel p-8 rounded-2xl reveal">
+                    <div class="flex items-center gap-1 text-brand-500 mb-4">★★★★★</div>
+                    <p class="text-sm text-neutral-300 mb-6 leading-relaxed">
+                        "غيّر قواعد اللعبة في رحلات عملي إلى طوكيو. الترجمة العربية فورية ودقيقة. تشعر وكأنها قوة
+                        خارقة."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-br from-neutral-800 to-neutral-700 flex items-center justify-center font-bold text-xs text-white">
+                            ف.م</div>
+                        <div>
+                            <p class="text-xs font-bold text-white">فهد المطيري</p>
+                            <p class="text-[10px] text-neutral-500 uppercase">الكويت</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="glass-panel p-8 rounded-2xl reveal">
+                    <div class="flex items-center gap-1 text-brand-500 mb-4">★★★★★</div>
+                    <p class="text-sm text-neutral-300 mb-6 leading-relaxed">
+                        "كنت متشككاً في التعرف على اللهجة، لكنه يفهم اللهجة الكويتية تماماً. الدفع عبر كي نت كان سلساً."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-br from-neutral-800 to-neutral-700 flex items-center justify-center font-bold text-xs text-white">
+                            س.ع</div>
+                        <div>
+                            <p class="text-xs font-bold text-white">سارة العتيبي</p>
+                            <p class="text-[10px] text-neutral-500 uppercase">السالمية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="glass-panel p-8 rounded-2xl reveal">
+                    <div class="flex items-center gap-1 text-brand-500 mb-4">★★★★★</div>
+                    <p class="text-sm text-neutral-300 mb-6 leading-relaxed">
+                        "الخصوصية الصوتية حقيقية. أستخدمه في اجتماعات مجلس الإدارة للحصول على إحصائيات سريعة من الذكاء
+                        الاصطناعي دون النظر إلى هاتفي."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-br from-neutral-800 to-neutral-700 flex items-center justify-center font-bold text-xs text-white">
+                            ج.و</div>
+                        <div>
+                            <p class="text-xs font-bold text-white">جيمس ويلسون</p>
+                            <p class="text-[10px] text-neutral-500 uppercase">مقيم في دبي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section id="vision" class="relative py-24 md:py-40 overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-brand-900/10 to-transparent"></div>
+        <div
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10">
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center reveal">
+            <h2 class="text-3xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+                لا تشاهد المستقبل فقط<br>
+                <span class="text-brand-500 font-bold">ارتدِه</span>
+            </h2>
+            <p class="text-lg text-neutral-400 mb-10 max-w-2xl mx-auto">
+                انضم إلى الدائرة الحصرية من المتبنين الأوائل في الخليج. مخزون محدود متاح للإطلاق الأولي.
+            </p>
+            <a href="#order"
+                class="btn-glow inline-flex items-center justify-center px-12 py-5 text-sm font-bold uppercase tracking-[0.2em] text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-full shadow-[0_20px_50px_-20px_rgba(249,115,22,0.5)] hover:scale-105 transition-transform duration-300">
+                احجز نسختك الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- GUARANTEE SECTION -->
+    <section class="py-20 bg-[#050505] border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <div class="w-16 h-16 mx-auto mb-6 text-brand-500">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">وعد Glassora Pro</h2>
+            <p class="text-neutral-400 max-w-xl mx-auto mb-8">
+                نحن واثقون أن Glassora Pro ستغير طريقة سفرك وعملك.
+                جربها لمدة 30 يوماً. إذا لم تشعر بالفرق، سنعيد لك استثمارك بالكامل.
+            </p>
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">
+                <span>🛡️ ضمان سنة واحدة</span>
+                <span class="w-1 h-1 rounded-full bg-neutral-600"></span>
+                <span>استرداد المال خلال 30 يوم</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-24 bg-black border-t border-white/5">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-3xl font-bold text-white">الأسئلة الشائعة</h2>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <!-- FAQ 1 -->
+                <details class="group glass-panel rounded-xl overflow-hidden cursor-pointer">
+                    <summary
+                        class="flex justify-between items-center p-6 text-sm font-bold text-white transition-colors group-hover:text-brand-500">
+                        هل يدعم اللهجات العربية؟
+                        <span class="transition-transform group-open:rotate-180">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-4">
+                        نعم. يستخدم Glassora Pro معالجة اللغة الطبيعية المتقدمة لفهم وترجمة اللغة العربية الفصحى
+                        بالإضافة إلى اللهجات الخليجية والمصرية والشامية بدقة عالية.
+                    </div>
+                </details>
+
+                <!-- FAQ 2 -->
+                <details class="group glass-panel rounded-xl overflow-hidden cursor-pointer">
+                    <summary
+                        class="flex justify-between items-center p-6 text-sm font-bold text-white transition-colors group-hover:text-brand-500">
+                        كم مدة الشحن إلى الكويت؟
+                        <span class="transition-transform group-open:rotate-180">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-4">
+                        نقدم شحن ذو أولوية عبر شركاء التوصيل المحليين. لمدينة الكويت والمناطق المحيطة (حولي، السالمية)،
+                        يستغرق التوصيل عادةً 24-48 ساعة.
+                    </div>
+                </details>
+
+                <!-- FAQ 3 -->
+                <details class="group glass-panel rounded-xl overflow-hidden cursor-pointer">
+                    <summary
+                        class="flex justify-between items-center p-6 text-sm font-bold text-white transition-colors group-hover:text-brand-500">
+                        هل أحتاج إلى اتصال بالإنترنت؟
+                        <span class="transition-transform group-open:rotate-180">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-4">
+                        للحصول على كل قدرات الذكاء الاصطناعي و144 لغة، يلزم اتصال بالإنترنت (عبر البلوتوث بهاتفك). ومع
+                        ذلك، يخزن الجهاز 17 لغة أساسية (بما في ذلك الإنجليزية والعربية) للترجمة دون إنترنت في المناطق
+                        النائية أو الرحلات الجوية.
+                    </div>
+                </details>
+
+                <!-- FAQ 4 -->
+                <details class="group glass-panel rounded-xl overflow-hidden cursor-pointer">
+                    <summary
+                        class="flex justify-between items-center p-6 text-sm font-bold text-white transition-colors group-hover:text-brand-500">
+                        هل يوجد ضمان؟
+                        <span class="transition-transform group-open:rotate-180">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-4">
+                        بالتأكيد. كل وحدة من النسخة النخبة تأتي مع ضمان عالمي لمدة سنة واحدة يغطي أي عيوب في الأجهزة.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER SECTION -->
+    <section id="order" class="py-20 md:py-32 bg-[#020202]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="glass-panel rounded-[2rem] overflow-hidden reveal shadow-2xl shadow-brand-900/10">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+
+                    <!-- LEFT: Product Summary -->
+                    <div
+                        class="p-10 md:p-14 bg-gradient-to-br from-[#0a0a0a] to-black relative flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-white/5">
+                        <div>
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-widest text-brand-500 border border-brand-500/20 px-3 py-1 rounded-md">ملخص
+                                الطلب</span>
+
+                            <div class="mt-8">
+                                <h2 class="text-3xl font-bold text-white mb-2">Glassora Pro</h2>
+                                <p class="text-neutral-500 text-sm mb-6">النسخة النخبة - أسود مطفي</p>
+
+                                <!-- Pricing -->
+                                <div class="flex items-baseline gap-4 mb-8">
+                                    <span class="text-5xl font-bold text-white">95<span
+                                            class="text-2xl text-brand-500">د.ك</span></span>
+                                    <span class="text-lg text-neutral-600 line-through">140 د.ك</span>
+                                </div>
+                            </div>
+
+                            <!-- Features List -->
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-center gap-3 text-sm text-neutral-300">
+                                    <span
+                                        class="w-5 h-5 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-500 text-[10px]">✓</span>
+                                    علبة الشحن الفاخرة مُضمّنة
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-neutral-300">
+                                    <span
+                                        class="w-5 h-5 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-500 text-[10px]">✓</span>
+                                    تحديثات الذكاء الاصطناعي مدى الحياة
+                                </li>
+                                <li class="flex items-center gap-3 text-sm text-neutral-300">
+                                    <span
+                                        class="w-5 h-5 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-500 text-[10px]">✓</span>
+                                    شحن ذو أولوية لدول الخليج
+                                </li>
+                            </ul>
+
+                            <!-- Totals -->
+                            <div class="border-t border-white/10 pt-6 mb-8">
+                                <ul class="space-y-3 text-sm text-neutral-400">
+                                    <li class="flex justify-between"><span>المجموع الفرعي</span> <span
+                                            class="text-white">95.00 د.ك</span></li>
+                                    <li class="flex justify-between"><span>الشحن</span> <span
+                                            class="text-brand-500">مجاني</span></li>
+                                    <li
+                                        class="flex justify-between font-bold text-white pt-2 border-t border-white/5 mt-2">
+                                        <span>المجموع الكلي</span> <span>95.00 د.ك</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- CRO: Scarcity Alert -->
+                            <div
+                                class="scarcity-alert text-center py-3 px-4 mb-4 rounded-lg bg-red-900/20 border border-red-500/30">
+                                <p class="text-red-400 text-xs font-bold uppercase tracking-wider">
+                                    ⚠️ طلب مرتفع: 14 قطعة فقط متبقية لدفعة الكويت
+                                </p>
+                            </div>
+
+                            <!-- Buy Button -->
+                            <button id="buyBtn"
+                                class="w-full py-5 bg-gradient-to-r from-brand-600 to-brand-500 hover:brightness-110 text-white font-bold uppercase tracking-[0.15em] text-xs rounded-xl transition-all shadow-lg shadow-brand-500/20 relative overflow-hidden group">
+                                <span class="relative z-10">اطلب بشكل آمن الآن</span>
+                                <div
+                                    class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                </div>
+                            </button>
+
+                            <!-- PayTabs Trust Signal -->
+                            <div class="flex items-center justify-center gap-3 mt-5 opacity-70">
+                                <span class="text-[9px] text-neutral-500 uppercase tracking-widest">محمي بواسطة
+                                    PayTabs</span>
+                                <div class="h-4 w-[1px] bg-white/10"></div>
+                                <div class="flex gap-2">
+                                    <div
+                                        class="h-4 px-1.5 rounded bg-white/10 text-[8px] font-bold flex items-center text-white">
+                                        KNET</div>
+                                    <div
+                                        class="h-4 px-1.5 rounded bg-white/10 text-[8px] font-bold flex items-center text-white">
+                                        VISA</div>
+                                    <div
+                                        class="h-4 px-1.5 rounded bg-white/10 text-[8px] font-bold flex items-center text-white">
+                                        MC</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Carousel -->
+                    <div
+                        class="relative h-full min-h-[500px] bg-[#050505] flex items-center justify-center overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-900/20 via-[#050505] to-[#050505]">
+                        </div>
+
+                        <div class="relative z-10 w-[90%] h-auto">
+                            <div class="carousel-slides relative w-full aspect-[4/3]">
+                                <div class="carousel-slide active absolute inset-0">
+                                    <img src="product-1.png"
+                                        class="w-full h-full object-contain transition-transform duration-700 hover:scale-105"
+                                        alt="Glassora Pro - منظر 1">
+                                </div>
+                                <div class="carousel-slide absolute inset-0">
+                                    <img src="product-2.png"
+                                        class="w-full h-full object-contain transition-transform duration-700 hover:scale-105"
+                                        alt="Glassora Pro - منظر 2">
+                                </div>
+                                <div class="carousel-slide absolute inset-0">
+                                    <img src="product-3.png"
+                                        class="w-full h-full object-contain transition-transform duration-700 hover:scale-105"
+                                        alt="Glassora Pro - منظر 3">
+                                </div>
+                                <div class="carousel-slide absolute inset-0">
+                                    <img src="product-4.png"
+                                        class="w-full h-full object-contain transition-transform duration-700 hover:scale-105"
+                                        alt="Glassora Pro - منظر 4">
+                                </div>
+                            </div>
+
+                            <!-- Arrows (reversed for RTL) -->
+                            <button onclick="changeSlide(1)"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white hover:bg-brand-500/80 transition-all duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 19l-7-7 7-7"></path>
+                                </svg>
+                            </button>
+                            <button onclick="changeSlide(-1)"
+                                class="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white hover:bg-brand-500/80 transition-all duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+
+                            <!-- Indicators -->
+                            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex gap-2">
+                                <button onclick="goToSlide(0)"
+                                    class="carousel-indicator active w-2 h-2 rounded-full transition-all duration-300"></button>
+                                <button onclick="goToSlide(1)"
+                                    class="carousel-indicator w-2 h-2 rounded-full bg-white/30 hover:bg-white/50 transition-all duration-300"></button>
+                                <button onclick="goToSlide(2)"
+                                    class="carousel-indicator w-2 h-2 rounded-full bg-white/30 hover:bg-white/50 transition-all duration-300"></button>
+                                <button onclick="goToSlide(3)"
+                                    class="carousel-indicator w-2 h-2 rounded-full bg-white/30 hover:bg-white/50 transition-all duration-300"></button>
+                            </div>
+                        </div>
+
+                        <!-- Badge -->
+                        <div
+                            class="absolute top-8 left-8 bg-black/60 backdrop-blur-md border border-white/10 px-4 py-2 rounded-lg z-20">
+                            <p class="text-[10px] text-brand-500 uppercase tracking-widest font-bold animate-pulse">
+                                مخزون محدود</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 bg-black border-t border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-12">
+                <div>
+                    <span class="text-lg font-bold text-white tracking-tight">Glassora Pro</span>
+                    <p class="text-xs text-neutral-500 mt-2 max-w-xs">
+                        إعادة تعريف التواصل الإنساني من خلال الذكاء المعزز
+                        <br>الكويت • دبي • الرياض
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-start md:items-end gap-2">
+                    <span class="text-[10px] text-neutral-600 uppercase tracking-widest">بوابة دفع موثقة</span>
+                    <div
+                        class="flex items-center gap-3 p-3 rounded-lg border border-white/5 bg-white/5 backdrop-blur-sm">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-sm font-bold text-white tracking-tight">PayTabs</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#2962FF]"></div>
+                        </div>
+                        <div class="h-4 w-[1px] bg-white/10"></div>
+                        <div class="flex gap-2 opacity-80">
+                            <div class="text-[9px] font-bold text-neutral-300">KNET</div>
+                            <div class="text-[9px] font-bold text-neutral-300">VISA</div>
+                            <div class="text-[9px] font-bold text-neutral-300">MASTERCARD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full h-[1px] bg-white/5 mb-8"></div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-xs text-neutral-600">© 2025 Glassora Pro. جميع الحقوق محفوظة.</p>
+
+                <div class="flex gap-6 text-[10px] font-medium uppercase tracking-widest text-neutral-500">
+                    <a href="#" class="hover:text-white transition-colors">سياسة الشحن</a>
+                    <a href="#" class="hover:text-white transition-colors">سياسة الاسترداد</a>
+                    <a href="#" class="hover:text-white transition-colors">الشروط والأحكام</a>
+                    <a href="#" class="hover:text-white transition-colors">الخصوصية</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CRO: STICKY MOBILE BAR -->
+    <div id="stickyMobileBar"
+        class="sticky-mobile-bar fixed bottom-0 left-0 right-0 z-50 md:hidden bg-black/90 backdrop-blur-xl border-t border-white/10 px-6 py-4">
+        <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-lg">🔥</span>
+                <span class="text-sm font-medium text-white">14 قطعة فقط متبقية</span>
+            </div>
+            <a href="#order"
+                class="px-6 py-2.5 bg-gradient-to-r from-brand-600 to-brand-500 text-white text-xs font-bold uppercase tracking-wider rounded-full hover:brightness-110 transition-all whitespace-nowrap">
+                احجز الآن
+            </a>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 2. Carousel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+        }
+
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+
+        // 3. Buy Button
+        document.getElementById('buyBtn').addEventListener('click', function (e) {
+            const btn = this;
+            const textSpan = btn.querySelector('span');
+            const originalText = textSpan.innerText;
+            textSpan.innerText = 'جاري التحويل إلى بوابة الدفع الآمنة...';
+            btn.classList.add('opacity-80', 'cursor-wait');
+            setTimeout(() => {
+                alert("ملاحظة: في البيئة الفعلية، سيتم تحويلك إلى صفحة الدفع (مثل رابط PayTabs).");
+                textSpan.innerText = originalText;
+                btn.classList.remove('opacity-80', 'cursor-wait');
+            }, 1500);
+        });
+
+        // 4. Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.contains('translate-x-full');
+            if (isHidden) {
+                mobileMenu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            }
+        }
+
+        if (mobileMenuBtn && closeMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            closeMenuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+        }
+
+        // 5. Sticky Bar
+        const stickyBar = document.getElementById('stickyMobileBar');
+        let hasScrolledPastHero = false;
+
+        window.addEventListener('scroll', () => {
+            const heroSection = document.querySelector('section');
+            if (heroSection && stickyBar) {
+                const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+                const scrollPosition = window.scrollY + window.innerHeight;
+
+                if (scrollPosition > heroBottom && !hasScrolledPastHero) {
+                    stickyBar.classList.add('visible');
+                    hasScrolledPastHero = true;
+                } else if (scrollPosition <= heroBottom && hasScrolledPastHero) {
+                    stickyBar.classList.remove('visible');
+                    hasScrolledPastHero = false;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
